@@ -25,11 +25,14 @@ body.framed #board{border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,.18)}
 .box.words{flex:2 0 90px;margin-top:4px}
 #heading{width:max-content;margin:0 auto 4px;text-align:center;white-space:nowrap;font:400 46px/1 "Sassoon Primary","Andika","Century Gothic",sans-serif;color:var(--ink);word-spacing:.2em}
 #logo{width:auto;height:2.2em;vertical-align:-.5em;margin-right:-.08em;pointer-events:none}
-#clear{position:absolute;right:10px;top:8px;font:inherit;font-size:16px;color:var(--ink);background:#f1f1ee;border:1.5px solid var(--frame);border-radius:4px;padding:3px 12px;cursor:pointer;touch-action:manipulation}
+#clear{position:absolute;right:10px;bottom:8px;font:inherit;font-size:16px;color:var(--ink);background:#f1f1ee;border:1.5px solid var(--frame);border-radius:4px;padding:3px 12px;cursor:pointer;touch-action:manipulation}
 #clear:hover{background:#e4e4df}
 #clear:focus-visible{outline:3px solid var(--target);outline-offset:2px}
 #credit{margin:3px 0 0;text-align:center;font-weight:400;font-size:15px;color:var(--ink)}
 #credit a{color:inherit}
+#board#board{padding:18px 20px}
+#board::after{content:"";position:absolute;inset:4px;border:6px solid #3f8fd2;border-radius:26px;pointer-events:none}
+body.framed #board#board{border-radius:30px}
 .tile{position:relative;height:var(--th);flex:none;display:flex;align-items:center;justify-content:center;padding-bottom:2px;background:var(--tile);border-radius:3px;box-shadow:-1.5px 1.5px 0 var(--edge);color:var(--ink);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .tile.red{color:var(--red)}
 .tile svg.g{height:calc(var(--th)*1.08);max-width:94%;flex:none;fill:none;stroke:currentColor;stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
@@ -210,7 +213,7 @@ body.framed #board{border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,.18)}
     board.style.width = DW + 'px';
     sizeHeading();
     const BH = H / scale;
-    const cell = (DW - 16 - 8 * 8) / 9;
+    const cell = (DW - 40 - 8 * 8) / 9;
     TH = Math.max(58, Math.min(58 + (BH - minH) / 10, cell * 1.1));
     board.style.height = BH + 'px';
     // share spare height between the tiles and the growing heading
